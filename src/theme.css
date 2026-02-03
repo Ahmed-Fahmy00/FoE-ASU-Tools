@@ -1,0 +1,1264 @@
+/* ========== GLOBAL SCROLLBAR STYLES ========== */
+/* Webkit scrollbar (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+  border-radius: 6px;
+  opacity: 0.7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 1;
+  background-color: var(--accent);
+}
+
+/* ========== LIGHT MODE THEME ========== */
+:root.light-mode {
+  --bg-darker: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-main: #f0f2f5;
+  --text-bright: #1a1a1a;
+  --text-dim: #666666;
+  --accent: #0066cc;
+  --border-color: #e0e0e0;
+}
+
+:root.light-mode body {
+  background-color: var(--bg-main);
+  color: var(--text-bright);
+}
+
+:root.light-mode .navbar {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--border-color);
+}
+
+:root.light-mode .navbar ul li a {
+  color: var(--text-dim);
+}
+
+:root.light-mode .navbar ul li a:hover {
+  color: var(--accent);
+  background-color: rgba(0, 102, 204, 0.05);
+}
+
+:root.light-mode .navbar ul li a.active {
+  color: var(--accent);
+  background-color: rgba(0, 102, 204, 0.1);
+}
+
+:root.light-mode .main_window {
+  background-color: var(--bg-main);
+  color: var(--text-bright);
+}
+
+:root.light-mode .gpa-gauge-container,
+:root.light-mode .gpa-stats-row,
+:root.light-mode .gpa-inputs-top {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+:root.light-mode input,
+:root.light-mode select,
+:root.light-mode textarea {
+  background-color: var(--bg-darker);
+  color: var(--text-bright);
+  border-color: var(--border-color);
+}
+
+:root.light-mode input:hover,
+:root.light-mode select:hover,
+:root.light-mode textarea:hover {
+  border-color: var(--accent);
+  background-color: #fafbfc;
+}
+
+:root.light-mode input:focus,
+:root.light-mode select:focus,
+:root.light-mode textarea:focus {
+  border-color: var(--accent);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+  outline: none;
+}
+
+:root.light-mode .modal-content {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: var(--border-color);
+}
+
+:root.light-mode .modal-overlay {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+:root.light-mode table {
+  background-color: var(--bg-card);
+}
+
+:root.light-mode th,
+:root.light-mode td {
+  border-color: var(--border-color);
+  color: var(--text-bright);
+}
+
+:root.light-mode tr:hover {
+  background-color: rgba(0, 102, 204, 0.05);
+}
+
+:root.light-mode .timetable-day-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-bright);
+}
+
+:root.light-mode .timetable-day-card:hover {
+  border-color: var(--accent);
+  background-color: rgba(0, 102, 204, 0.02);
+}
+
+:root.light-mode .timetable-day-card.has-notes {
+  border-color: var(--accent);
+  background-color: rgba(0, 102, 204, 0.08);
+}
+
+:root.light-mode .feature-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+:root.light-mode .feature-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(0, 102, 204, 0.1);
+}
+
+:root.light-mode .btn-backup,
+:root.light-mode .btn-restore,
+:root.light-mode .add-course-btn,
+:root.light-mode .task-form button {
+  background-color: var(--accent);
+  color: white;
+}
+
+:root.light-mode .btn-backup:hover,
+:root.light-mode .btn-restore:hover,
+:root.light-mode .add-course-btn:hover,
+:root.light-mode .task-form button:hover {
+  background-color: #0052a3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+}
+
+:root.light-mode .filter-reset {
+  border-color: var(--border-color);
+  color: var(--text-dim);
+}
+
+:root.light-mode .filter-reset:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: rgba(0, 102, 204, 0.05);
+}
+
+:root.light-mode .delete-btn {
+  background-color: transparent;
+  border: 1px solid #ff5757;
+  color: #ff5757;
+}
+
+:root.light-mode .delete-btn:hover {
+  background-color: #ff5757;
+  color: #ffffff;
+}
+
+:root.light-mode .task-item {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+:root.light-mode .task-item:hover {
+  border-color: var(--accent);
+  background-color: rgba(0, 102, 204, 0.02);
+}
+
+:root.light-mode .modal-row:hover {
+  background-color: rgba(0, 102, 204, 0.08);
+}
+
+:root.light-mode .modal-row.selected {
+  background-color: rgba(0, 102, 204, 0.15);
+}
+
+:root.light-mode .modal-btn {
+  background-color: var(--accent);
+  color: white;
+}
+
+:root.light-mode .modal-btn:hover {
+  background-color: #0052a3;
+}
+
+:root.light-mode .settings-container,
+:root.light-mode .about-container {
+  color: var(--text-bright);
+}
+
+/* ========== SETTINGS PAGE ========== */
+.settings-page,
+.about-page {
+  padding: 40px 20px;
+}
+
+.settings-page header,
+.about-page header {
+  margin-bottom: 40px;
+}
+
+.settings-page header h1,
+.about-page header h1 {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.settings-container,
+.about-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.settings-section,
+.about-section {
+  background-color: var(--bg-card);
+  border: 1px solid #2c3a64;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 25px;
+}
+
+.settings-section h2,
+.about-section h2 {
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.settings-section h3,
+.about-section h3 {
+  font-size: 1.4rem;
+  color: var(--text-bright);
+  margin-top: 0;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #2c3a64;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+}
+
+.setting-info p {
+  color: var(--text-dim);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+  background-color: var(--accent);
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(26px);
+}
+
+/* Backup Buttons */
+.btn-backup,
+.btn-restore {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.btn-backup:hover,
+.btn-restore:hover {
+  background-color: #0052a3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-top: 10px;
+  background-color: rgba(0, 102, 204, 0.1);
+  color: var(--text-bright);
+  border-left: 4px solid var(--accent);
+  font-weight: 500;
+}
+
+.info-box {
+  background: linear-gradient(
+    135deg,
+    rgba(87, 194, 255, 0.1),
+    rgba(0, 102, 204, 0.05)
+  );
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+}
+
+.info-box h3 {
+  color: var(--accent);
+}
+
+.info-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.info-box li {
+  padding: 8px 0;
+  color: var(--text-bright);
+  font-size: 0.95rem;
+}
+
+.info-box .note {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 15px;
+}
+
+/* ========== ABOUT PAGE ========== */
+.about-hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(87, 194, 255, 0.1),
+    rgba(0, 102, 204, 0.05)
+  );
+  border-radius: 16px;
+  margin-bottom: 30px;
+}
+
+.about-hero i {
+  font-size: 4rem;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.about-hero h2 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.about-hero p {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  margin: 10px 0 0 0;
+}
+
+.about-section p {
+  color: var(--text-bright);
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.about-section ol {
+  color: var(--text-bright);
+  line-height: 1.8;
+  margin: 15px 0;
+  padding-left: 25px;
+}
+
+.about-section li {
+  margin-bottom: 12px;
+}
+
+.about-section strong {
+  color: var(--accent);
+}
+
+.features-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.feature-item {
+  background-color: rgba(87, 194, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #2c3a64;
+  text-align: center;
+}
+
+.feature-item i {
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.feature-item h4 {
+  color: var(--text-bright);
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+}
+
+.feature-item p {
+  color: var(--text-dim);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.storage-info {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.storage-info li {
+  padding: 10px 0;
+  color: var(--text-bright);
+  font-size: 0.95rem;
+}
+
+.tips-list {
+  display: grid;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.tip {
+  background-color: rgba(87, 194, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent);
+}
+
+.tip h4 {
+  color: var(--text-bright);
+  margin: 0 0 10px 0;
+  font-size: 1.05rem;
+}
+
+.tip p {
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.feedback {
+  background: linear-gradient(
+    135deg,
+    rgba(87, 194, 255, 0.1),
+    rgba(0, 102, 204, 0.05)
+  );
+  text-align: center;
+}
+
+.contact-info {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  margin-top: 15px;
+}
+
+/* ========== COURSE SEARCH & FILTER ========== */
+.search-filter-section {
+  background-color: var(--bg-card);
+  border: 1px solid #2c3a64;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--bg-darker);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #2c3a64;
+  margin-bottom: 20px;
+}
+
+.search-box i {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-bright);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-dim);
+}
+
+.filter-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 12px;
+  background-color: var(--bg-darker);
+  border: 1px solid #2c3a64;
+  border-radius: 8px;
+  color: var(--text-bright);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-reset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: transparent;
+  border: 1px solid #2c3a64;
+  border-radius: 8px;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.filter-reset:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.search-results-info {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.search-results-info strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Mobile Responsive for Settings/About */
+@media (max-width: 900px) {
+  .settings-page,
+  .about-page {
+    padding: 25px 15px;
+  }
+
+  .settings-page header h1,
+  .about-page header h1 {
+    font-size: 1.8rem;
+  }
+
+  .settings-section,
+  .about-section {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .settings-section h2,
+  .about-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+
+  .setting-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .features-list {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-controls {
+    flex-direction: column;
+  }
+
+  .filter-select {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .filter-reset {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .settings-page,
+  .about-page {
+    padding: 20px 12px;
+  }
+
+  .settings-page header h1,
+  .about-page header h1 {
+    font-size: 1.5rem;
+  }
+
+  .settings-section,
+  .about-section {
+    padding: 16px;
+  }
+
+  .about-hero {
+    padding: 25px 15px;
+  }
+
+  .about-hero i {
+    font-size: 3rem;
+  }
+
+  .about-hero h2 {
+    font-size: 1.5rem;
+  }
+
+  .search-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
+/* ========== ADVANCED GPA CALCULATOR - MULTI-SEMESTER ========== */
+.overall-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+  padding: 20px;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid #2c3a64;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--bg-main);
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+}
+
+.stat-box h3 {
+  margin: 0 0 10px 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-box .big-number {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ========== MERGED SEMESTER CONTROLS CONTAINER ========== */
+.semester-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid #2c3a64;
+}
+
+/* First Row: Semester Name + Action Buttons */
+.semester-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.semester-header-row h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Horizontally Scrollable Semester Tabs */
+.semester-tabs-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 0;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.semester-tabs-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.semester-tabs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.semester-tabs-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+.semester-tabs-scroll::-webkit-scrollbar-thumb:hover {
+  opacity: 1;
+}
+
+.semester-tab {
+  padding: 10px 20px;
+  background-color: var(--bg-main);
+  border: 2px solid #2c3a64;
+  border-radius: 6px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.semester-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: rgba(87, 194, 255, 0.05);
+}
+
+.semester-tab.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  box-shadow: 0 4px 12px rgba(87, 194, 255, 0.3);
+}
+
+/* Semester Stats Row */
+.semester-stats {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.semester-stats .stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.semester-stats .stat-label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.semester-stats .stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0;
+}
+
+/* Action Buttons Container */
+.semester-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 10px 15px;
+  border: 2px solid #2c3a64;
+  border-radius: 6px;
+  background-color: var(--bg-main);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.action-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: rgba(87, 194, 255, 0.05);
+}
+
+.action-btn.clear-btn {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.action-btn.clear-btn:hover {
+  background-color: #4ab8e8;
+  box-shadow: 0 4px 12px rgba(87, 194, 255, 0.3);
+}
+
+.action-btn.delete-btn {
+  background-color: #ff6b6b;
+  border-color: #ff6b6b;
+  color: white;
+}
+
+.action-btn.delete-btn:hover {
+  background-color: #ff5252;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+.action-btn.add-semester-btn {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.action-btn.add-semester-btn:hover {
+  background-color: #4ab8e8;
+  box-shadow: 0 4px 12px rgba(87, 194, 255, 0.3);
+}
+
+.semester-content {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.delete-semester-btn {
+  padding: 10px 15px;
+  background-color: #ff5757;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delete-semester-btn:hover {
+  background-color: #e63c3c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 87, 87, 0.3);
+}
+
+.semester-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid #2c3a64;
+}
+
+.semester-stats .stat-item {
+  padding: 15px 20px;
+  background-color: var(--bg-main);
+  border-radius: 8px;
+  border-top: 3px solid var(--accent);
+}
+
+.semester-stats .stat-label {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.semester-stats .stat-value {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Light mode specific semester styles */
+:root.light-mode .semester-tab {
+  background-color: var(--bg-darker);
+  border-color: var(--border-color);
+  color: var(--text-dim);
+}
+
+:root.light-mode .semester-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: #fafbfc;
+}
+
+:root.light-mode .semester-tab.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+}
+
+:root.light-mode .semester-tab.add-semester {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+:root.light-mode .semester-tab.add-semester:hover {
+  background-color: #0052a3;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+}
+
+:root.light-mode .delete-semester-btn {
+  background-color: #ff5757;
+}
+
+:root.light-mode .delete-semester-btn:hover {
+  background-color: #e63c3c;
+}
+
+/* ========== SEMESTER SUMMARY TABLE ========== */
+.semester-summary-section {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid #2c3a64;
+}
+
+.semester-summary-section h3 {
+  margin: 0 0 20px 0;
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.semester-summary-wrapper {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scrollbar-width: auto;
+  scrollbar-gutter: stable;
+  border-radius: 6px;
+  border: 1px solid #2c3a64;
+}
+
+.semester-summary-wrapper::-webkit-scrollbar {
+  height: 10px;
+}
+
+.semester-summary-wrapper::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+.semester-summary-wrapper::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+  border-radius: 5px;
+  opacity: 0.7;
+}
+
+.semester-summary-wrapper::-webkit-scrollbar-thumb:hover {
+  opacity: 1;
+}
+
+.semester-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.semester-summary-table thead {
+  background-color: var(--bg-main);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.semester-summary-table thead th {
+  padding: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+.semester-summary-table tbody tr {
+  border-bottom: 1px solid #2c3a64;
+  transition: all 0.2s ease;
+}
+
+.semester-summary-table tbody tr:hover {
+  background-color: rgba(87, 194, 255, 0.05);
+}
+
+.semester-summary-table tbody tr.active-row {
+  background-color: rgba(87, 194, 255, 0.15);
+  border-left: 4px solid var(--accent);
+}
+
+.semester-summary-table tbody td {
+  padding: 15px;
+  color: var(--text-bright);
+  font-weight: 500;
+}
+
+.semester-summary-table tbody td:nth-child(2),
+.semester-summary-table tbody td:nth-child(3),
+.semester-summary-table tbody td:nth-child(4) {
+  text-align: center;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Total row styling */
+.semester-summary-table tbody tr.total-row {
+  background-color: rgba(87, 194, 255, 0.1);
+  border-top: 2px solid var(--accent);
+  font-weight: 700;
+}
+
+.semester-summary-table tbody tr.total-row:hover {
+  background-color: rgba(87, 194, 255, 0.15);
+}
+
+.semester-summary-table tbody tr.total-row td {
+  padding: 18px 15px;
+  font-size: 1.1rem;
+}
+
+/* Light mode semester summary table */
+:root.light-mode .semester-summary-table thead {
+  background-color: var(--bg-darker);
+}
+
+:root.light-mode .semester-summary-table thead th {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+:root.light-mode .semester-summary-table tbody tr:hover {
+  background-color: rgba(0, 102, 204, 0.05);
+}
+
+:root.light-mode .semester-summary-table tbody tr.active-row {
+  background-color: rgba(0, 102, 204, 0.1);
+  border-left-color: var(--accent);
+}
+
+/* Mobile responsive for semesters */
+@media (max-width: 900px) {
+  .overall-stats {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .stat-box .big-number {
+    font-size: 1.5rem;
+  }
+
+  .semester-controls {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .semester-tabs-scroll {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .semester-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .action-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .semester-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .semester-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .semester-stats {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .semester-summary-table thead th,
+  .semester-summary-table tbody td {
+    padding: 12px 10px;
+    font-size: 0.9rem;
+  }
+
+  .semester-summary-table tbody td:nth-child(2),
+  .semester-summary-table tbody td:nth-child(3) {
+    font-size: 1rem;
+  }
+}
+/* ========== DRAG AND DROP STYLES ========== */
+.course-row {
+  cursor: grab;
+  transition: background-color 0.2s ease;
+}
+
+.course-row:active {
+  cursor: grabbing;
+}
+
+.course-row.drag-over {
+  background-color: rgba(87, 194, 255, 0.15);
+  border-top: 3px solid var(--accent);
+}
+
+:root.light-mode .course-row.drag-over {
+  background-color: rgba(0, 102, 204, 0.12);
+  border-top: 3px solid var(--accent);
+}
+
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+  color: var(--text-dim);
+  cursor: grab;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.drag-handle:hover {
+  opacity: 1;
+}
+
+.course-row:active .drag-handle {
+  cursor: grabbing;
+  opacity: 1;
+}
+
+.course-row td:first-child {
+  display: flex;
+  align-items: center;
+}
+
+/* Dragging state - fade out being dragged */
+.course-row[draggable="true"]:has(.drag-handle:active) {
+  opacity: 0.7;
+}

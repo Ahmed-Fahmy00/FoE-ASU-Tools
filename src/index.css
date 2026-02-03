@@ -1,0 +1,2027 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --nav-left: 20px;
+  --nav-top: 20px;
+  --nav-width: 230px;
+  --gap: 12px;
+  --page-right: 30px;
+  --page-bottom: 30px;
+  --bg-dark: #101935;
+  --bg-darker: #080f25;
+  --bg-card: #1a2444;
+  --accent: #57c2ff;
+  --text-dim: #8a94b9;
+  --text-bright: #fbfbfb;
+}
+
+/* -------------------- Base Setup -------------------- */
+body {
+  background-color: var(--bg-dark);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-bright);
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  width: 100%;
+}
+
+/* -------------------- Layout Containers -------------------- */
+.navbar {
+  background-color: var(--bg-darker);
+  border-radius: 25px;
+  border-top-right-radius: 0;
+  position: fixed;
+  top: var(--nav-top);
+  left: var(--nav-left);
+  width: var(--nav-width);
+  height: calc(100% - var(--nav-top) - var(--page-bottom));
+  padding: 30px;
+  padding-bottom: 10px;
+  overflow-y: auto;
+  transition:
+    width 0.3s ease,
+    padding 0.3s ease;
+  z-index: 100;
+}
+
+.main_window {
+  background-color: var(--bg-darker);
+  border-radius: 25px;
+  border-top-left-radius: 0;
+  position: fixed;
+  top: var(--nav-top);
+  left: calc(var(--nav-left) + var(--nav-width) + var(--gap));
+  right: var(--page-right);
+  bottom: var(--page-bottom);
+  padding: 40px;
+  overflow-y: auto;
+  transition: left 0.3s ease;
+}
+
+/* Chrome, Edge, and Safari */
+.main_window::-webkit-scrollbar,
+.navbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.main_window::-webkit-scrollbar-track,
+.navbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.main_window::-webkit-scrollbar-thumb,
+.navbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 20px;
+}
+
+.main_window:hover::-webkit-scrollbar-thumb,
+.navbar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+}
+
+/* Firefox scrollbar styling removed for cross-browser compatibility warnings */
+
+/* -------------------- Sidebar Logic -------------------- */
+.Htitle {
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  margin-bottom: 40px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  color: var(--accent);
+  width: 24px;
+  display: flex;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.navbar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--text-dim);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: transparent;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-link i {
+  font-size: 1.2rem;
+  width: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.nav-label {
+  display: inline-block;
+}
+
+.nav-link:hover,
+.nav-link.selected {
+  background-color: #212c4d;
+  color: var(--text-bright);
+}
+
+.nav-link.selected {
+  border-left: 4px solid var(--accent);
+}
+
+.nav-separator {
+  height: 1px;
+  background: rgba(44, 58, 100, 0.5);
+  margin: 15px 10px;
+  list-style: none;
+}
+
+/* -------------------- Collapsed Sidebar Overrides -------------------- */
+.navbar.collapsed {
+  width: 80px;
+  padding: 20px 10px;
+}
+
+.main_window.nav-collapsed {
+  left: calc(var(--nav-left) + 80px + var(--gap));
+}
+
+.navbar.collapsed .Htitle {
+  justify-content: center;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.navbar.collapsed .logo-icon {
+  margin-right: 0;
+  font-size: 2.2rem;
+  color: var(--accent);
+  background: transparent !important;
+  box-shadow: none !important;
+  width: auto;
+  height: auto;
+}
+
+.navbar.collapsed .nav-link {
+  justify-content: center;
+  padding: 12px 0;
+  margin: 5px auto;
+  width: 50px;
+}
+
+.navbar.collapsed .nav-link i {
+  margin-right: 0;
+  width: 24px;
+  font-size: 1.4rem;
+}
+
+.navbar.collapsed .nav-link.selected {
+  border-left: none !important;
+  background-color: rgba(87, 194, 255, 0.15) !important;
+  color: var(--accent) !important;
+}
+
+.brand-link {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s;
+}
+
+.brand-link:hover {
+  opacity: 0.8;
+}
+
+/* Hide mobile menu elements on desktop */
+.mobile-menu-overlay,
+.mobile-menu-drawer {
+  display: none;
+}
+
+.navbar.collapsed .submenu {
+  display: none !important;
+}
+
+.navbar.collapsed .nav-label,
+.navbar.collapsed .arrow {
+  display: none;
+}
+
+/* -------------------- Submenu Styles -------------------- */
+.submenu {
+  display: none;
+  padding-left: 15px;
+  margin-top: 5px;
+}
+.submenu.open {
+  display: block;
+}
+.arrow {
+  margin-left: auto;
+  transition: transform 0.3s;
+  font-size: 0.7em;
+}
+
+.sm-link {
+  font-size: 13px !important;
+  padding: 8px 15px !important;
+  margin-left: 10px !important;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 10px) !important;
+}
+
+.sm-link i {
+  font-size: 8px !important;
+  min-width: unset !important;
+  margin-right: 0 !important;
+}
+
+.navbar.collapsed .submenu {
+  padding-left: 0 !important;
+}
+
+.navbar.collapsed .sm-link {
+  margin-left: 0 !important;
+  width: 100% !important;
+  justify-content: center;
+}
+
+.sm-link.selected {
+  border-left: none !important;
+  background-color: rgba(87, 194, 255, 0.1) !important;
+}
+
+/* -------------------- All Courses Page (Reference Image Style) -------------------- */
+.year-section {
+  margin-bottom: 60px;
+}
+.year-title {
+  color: var(--accent);
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.term-container {
+  margin-bottom: 40px;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid #2c3a64;
+}
+
+.term-title {
+  padding: 25px 35px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-bottom: 1px solid #2c3a64;
+  color: #ffffff;
+}
+
+.table-wrapper {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th {
+  text-align: left;
+  padding: 18px 35px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid #2c3a64;
+}
+
+td {
+  padding: 22px 35px;
+  vertical-align: middle;
+  text-align: left;
+  color: var(--text-bright);
+  border-bottom: 1px solid rgba(44, 58, 100, 0.3);
+  font-size: 14px;
+}
+
+tr:hover {
+  background-color: rgba(87, 194, 255, 0.04);
+}
+tr:last-child td {
+  border-bottom: none;
+}
+
+.course-code {
+  font-weight: 700;
+  color: var(--accent);
+}
+.course-title {
+  font-weight: 500;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Prerequisite Pill Style */
+.prereq-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.prereq-box {
+  background-color: var(--bg-darker);
+  color: var(--text-dim);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #2c3a64;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.prereq-box:hover {
+  background-color: var(--accent);
+  color: var(--bg-darker);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(87, 194, 255, 0.3);
+}
+
+.prereq-box:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #212c4d;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  width: max-content;
+  max-width: 280px;
+  z-index: 1000;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--accent);
+  font-weight: 400;
+}
+
+.highlight-flash {
+  animation: flash-highlight 2s ease;
+}
+@keyframes flash-highlight {
+  0% {
+    background-color: rgba(87, 194, 255, 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* -------------------- GPA Calculator -------------------- */
+.gpa-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ========== GPA Top Section - Side by Side Layout ========== */
+.gpa-top-section {
+  display: flex;
+  gap: 30px;
+  align-items: stretch;
+  margin-bottom: 10px;
+}
+
+.gpa-gauge-container {
+  flex: 0 0 auto;
+  background-color: var(--bg-card);
+  padding: 30px 25px;
+  border-radius: 16px;
+  border: 1px solid #2c3a64;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-width: 350px;
+}
+
+.gpa-bar-animated {
+  animation: progress-ani 2s ease-out forwards !important;
+}
+
+.gpa-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.gpa-value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0;
+  line-height: 1;
+}
+
+.gpa-label {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Stats Row - Semester GPA and Total Credits */
+.gpa-stats-row {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  background-color: var(--bg-card);
+  padding: 0;
+  border-radius: 16px;
+  border: 1px solid #2c3a64;
+  overflow: hidden;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 20px;
+}
+
+.stat-item.highlight {
+  position: relative;
+}
+
+.stat-item.highlight::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.stat-label {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.stat-value {
+  color: var(--text-bright);
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.stat-item.highlight .stat-value {
+  color: var(--accent);
+}
+
+/* Previous GPA Inputs */
+.gpa-inputs-top {
+  display: flex;
+  gap: 20px;
+  background-color: var(--bg-card);
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.input-group {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 140px;
+  margin: 0 auto;
+}
+
+.input-group label {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.input-group input {
+  padding: 12px;
+  background-color: var(--bg-darker);
+  border: 1px solid #2c3a64;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* Add Course Button */
+.add-course-btn {
+  padding: 14px 28px;
+  background-color: var(--accent);
+  color: var(--bg-darker);
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+  height: fit-content;
+  white-space: nowrap;
+}
+
+.gpa-table th .add-course-btn {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+
+.add-course-btn:hover {
+  background-color: #6fd0ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(87, 194, 255, 0.4);
+}
+
+/* Table Wrapper */
+.gpa-table-wrapper {
+  background-color: var(--bg-card);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #2c3a64;
+  overflow-x: auto;
+}
+
+.gpa-table input,
+.gpa-table select {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-darker);
+  border: 1px solid #2c3a64;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.gpa-table input:focus,
+.gpa-table select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.gpa-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+
+.gpa-table th {
+  text-align: left;
+  padding: 14px 12px;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid #2c3a64;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gpa-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(44, 58, 100, 0.3);
+  vertical-align: middle;
+}
+
+.gpa-table tr:last-child td {
+  border-bottom: none;
+}
+
+.gpa-table .delete-btn {
+  padding: 8px 12px;
+}
+
+/* -------------------- GPA Modal -------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 25, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+body.modal-open .navbar,
+body.modal-open .main_window {
+  filter: brightness(0.6);
+}
+
+.modal-content {
+  width: min(900px, 90vw);
+  max-height: 90vh;
+  background: rgba(26, 36, 68, 0.92);
+  border: 1px solid #2c3a64;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  font-size: 1.4rem;
+  color: var(--text-bright);
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.modal-table-wrapper {
+  background: rgba(8, 15, 37, 0.6);
+  border: 1px solid #2c3a64;
+  border-radius: 12px;
+  padding: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.modal-table-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-table-wrapper::-webkit-scrollbar-track {
+  background: rgba(8, 15, 37, 0.4);
+  border-radius: 8px;
+}
+
+.modal-table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(87, 194, 255, 0.5);
+  border-radius: 8px;
+}
+
+.modal-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(87, 194, 255, 0.8);
+}
+
+.modal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modal-table th,
+.modal-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(44, 58, 100, 0.4);
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.modal-table tr:last-child td {
+  border-bottom: none;
+}
+
+.modal-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.modal-row:hover {
+  background-color: rgba(87, 194, 255, 0.08);
+}
+
+.modal-row.selected {
+  background-color: rgba(87, 194, 255, 0.2);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.modal-btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: var(--bg-darker);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-btn.secondary {
+  background: transparent;
+  color: var(--text-bright);
+  border: 1px solid #2c3a64;
+}
+
+.delete-btn {
+  background-color: transparent;
+  border: 1px solid #ff5757;
+  color: #ff5757;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #ff5757;
+  color: #fff;
+}
+
+/* -------------------- Mobile Responsive (Top Fixed Navbar with Scroll Hide) -------------------- */
+@media (max-width: 900px) {
+  html {
+    font-size: 15px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  #root {
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  body {
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* Top Fixed Navbar */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100vw !important;
+    height: 70px !important;
+    margin: 0 !important;
+    padding: 12px 15px !important;
+    border-radius: 0;
+    border-bottom: 1px solid #2c3a64;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    background-color: rgba(8, 15, 37, 0.98);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .navbar.hidden {
+    transform: translateY(-100%);
+  }
+
+  .navbar header {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar .Htitle {
+    display: flex;
+    align-items: center;
+    margin: 0 !important;
+    padding: 0;
+    cursor: pointer;
+    font-size: 1rem;
+    gap: 10px;
+  }
+
+  .navbar .logo-icon {
+    font-size: 1.8rem;
+    color: var(--accent);
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    margin: 0 !important;
+  }
+
+  .navbar .brand-link {
+    display: none;
+  }
+
+  .navbar ul {
+    display: none;
+  }
+
+  /* Mobile Menu Overlay */
+  .mobile-menu-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    opacity: 1;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Mobile Side Menu Drawer */
+  .mobile-menu-drawer {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    background-color: var(--bg-darker);
+    z-index: 1002;
+    border-right: 1px solid #2c3a64;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    flex-direction: column;
+  }
+
+  .mobile-menu-drawer.open {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #2c3a64;
+  }
+
+  .mobile-menu-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--text-bright);
+  }
+
+  .close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .close-btn:hover {
+    color: var(--accent);
+  }
+
+  .mobile-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .mobile-menu-list li {
+    margin: 0;
+  }
+
+  .mobile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 20px;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-left: 4px solid transparent;
+    transition: all 0.2s ease;
+    font-size: 1.05rem;
+  }
+
+  .mobile-menu-item:hover {
+    background-color: rgba(87, 194, 255, 0.1);
+    color: var(--accent);
+  }
+
+  .mobile-menu-item.active {
+    background-color: rgba(87, 194, 255, 0.15);
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  .mobile-menu-item i {
+    font-size: 1.3rem;
+    width: 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Adjust Main Window for Mobile */
+  .main_window {
+    position: fixed;
+    top: 70px;
+    bottom: 0;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw;
+    margin: 0 !important;
+    padding: 20px 15px !important;
+    height: auto;
+    border-radius: 0;
+    border: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .main_window::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .main_window::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .main_window::-webkit-scrollbar-thumb {
+    background-color: rgba(87, 194, 255, 0.3);
+    border-radius: 2px;
+  }
+
+  .main_window::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(87, 194, 255, 0.6);
+  }
+
+  .navbar.collapsed {
+    width: 100vw !important;
+    padding: 12px 15px !important;
+  }
+
+  .main_window.nav-collapsed {
+    left: 0 !important;
+  }
+
+  /* ========== MOBILE GPA (900px) ========== */
+  .gpa-top-section {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .gpa-gauge-container {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .gpa-stats-row {
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .stat-item {
+    border-right: none !important;
+    border-bottom: 1px solid #2c3a64;
+    padding: 20px;
+  }
+
+  .stat-item:last-child {
+    border-bottom: none;
+  }
+
+  /* ========== MOBILE TIMETABLE (900px) ========== */
+  /* Mobile: Hide table, show cards */
+  .timetable-desktop {
+    display: none !important;
+  }
+
+  .timetable-mobile {
+    display: block !important;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Root font sizing */
+  html {
+    font-size: 14px;
+  }
+
+  /* Navbar */
+  .navbar .Htitle {
+    font-size: 0.9rem;
+  }
+
+  .navbar .logo-icon {
+    font-size: 1.5rem;
+  }
+
+  .navbar .Htitle span {
+    display: inline-block;
+  }
+
+  /* Mobile menu */
+  .mobile-menu-header h3 {
+    font-size: 1.2rem;
+  }
+
+  .close-btn {
+    font-size: 1.3rem;
+  }
+
+  .mobile-menu-item {
+    font-size: 1rem;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .mobile-menu-item i {
+    font-size: 1.2rem;
+  }
+
+  /* Table elements */
+  th,
+  td {
+    padding: 12px 10px;
+    font-size: 0.85rem;
+  }
+
+  .course-title {
+    max-width: 140px;
+    font-size: 0.9rem;
+  }
+
+  /* Headings */
+  .year-title {
+    font-size: 1.5rem;
+  }
+
+  .term-title {
+    font-size: 1.2rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  /* Page content */
+  .main_window {
+    padding: 15px 12px !important;
+    font-size: 0.95rem;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .hero-section p {
+    font-size: 0.95rem;
+  }
+
+  .feature-card {
+    padding: 25px 15px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .feature-card p {
+    font-size: 0.9rem;
+  }
+
+  .feature-card i {
+    font-size: 2.2rem;
+  }
+
+  /* Form elements */
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+
+  button {
+    font-size: 0.95rem;
+  }
+
+  .modal-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .modal-table th,
+  .modal-table td {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* GPA Page specific */
+  .gpa-stats {
+    font-size: 0.9rem;
+  }
+
+  .course-inputs {
+    gap: 8px;
+  }
+
+  /* ========== MOBILE TASKS FIX ========== */
+  .tasks-page header {
+    margin-bottom: 25px;
+  }
+
+  .tasks-page header h1 {
+    font-size: 1.6rem;
+  }
+
+  .task-form-wrapper {
+    margin-bottom: 30px;
+  }
+
+  .task-form {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .task-form input {
+    padding: 16px 14px;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+
+  .task-form button {
+    padding: 14px 20px;
+    font-size: 1rem;
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .task-list {
+    margin-top: 25px;
+  }
+
+  .task-item {
+    padding: 18px;
+    gap: 14px;
+    margin-bottom: 12px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .task-content {
+    width: auto;
+    flex: 1;
+    gap: 16px;
+  }
+
+  .task-content i {
+    font-size: 1.5rem;
+    min-width: 26px;
+  }
+
+  .task-content span {
+    font-size: 1rem;
+    word-break: break-word;
+    flex: 1;
+  }
+
+  .task-item .delete-btn {
+    padding: 10px 12px;
+    align-self: center;
+  }
+
+  /* ========== MOBILE TIMETABLE FIX ========== */
+  /* Mobile: Hide table, show cards */
+  .timetable-desktop {
+    display: none !important;
+  }
+
+  .timetable-mobile {
+    display: block !important;
+  }
+
+  .timetable-grid-wrapper {
+    padding: 15px;
+  }
+
+  .timetable-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .timetable-day-card {
+    padding: 20px 12px;
+    min-height: 120px;
+  }
+
+  .day-letter {
+    font-size: 2rem;
+    margin-bottom: 3px;
+  }
+
+  .day-name {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+
+  .day-dot {
+    font-size: 1rem;
+    top: 8px;
+    right: 8px;
+  }
+
+  .timetable-modal {
+    max-width: 90vw;
+    max-height: 70vh;
+  }
+
+  .day-schedule-list {
+    gap: 10px;
+  }
+
+  .schedule-item {
+    padding: 12px;
+  }
+
+  .period-time {
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+  }
+
+  .period-content {
+    padding: 10px;
+    min-height: 45px;
+  }
+
+  .period-content p {
+    font-size: 0.9rem;
+  }
+
+  .edit-period textarea {
+    font-size: 0.9rem;
+    min-height: 70px;
+  }
+
+  /* ========== MOBILE GPA CALCULATOR FIX ========== */
+  .gpa-page header {
+    margin-bottom: 20px;
+  }
+
+  .gpa-page header h1 {
+    font-size: 1.6rem;
+  }
+
+  .gpa-container {
+    gap: 15px;
+  }
+
+  .gpa-top-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gpa-gauge-container {
+    min-width: auto;
+    width: 100%;
+    padding: 20px 15px;
+  }
+
+  .gpa-bar-animated {
+    width: 250px !important;
+  }
+
+  .gpa-value {
+    font-size: 2.5rem !important;
+  }
+
+  .gpa-label {
+    font-size: 0.85rem !important;
+  }
+
+  .gpa-stats-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stats-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stat-item {
+    padding: 15px;
+    border-right: none !important;
+    border-bottom: 1px solid #2c3a64;
+  }
+
+  .stat-item:last-child {
+    border-bottom: none !important;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
+  }
+
+  .previous-gpa-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .input-group {
+    width: 100%;
+  }
+
+  .input-group label {
+    font-size: 0.85rem;
+  }
+
+  .input-group input {
+    font-size: 1rem;
+    padding: 10px;
+  }
+
+  /* GPA Table Mobile Fix */
+  .gpa-table-wrapper {
+    padding: 12px;
+    overflow-x: auto;
+  }
+
+  .gpa-table {
+    min-width: 500px;
+  }
+
+  .gpa-table th {
+    padding: 10px 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .gpa-table th .add-course-btn {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+  }
+
+  .gpa-table td {
+    padding: 8px 6px;
+  }
+
+  .gpa-table input,
+  .gpa-table select {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+  }
+
+  .gpa-table .delete-btn {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+/* -------------------- Home Page -------------------- */
+.home-page {
+  text-align: center;
+  padding: 40px 20px;
+}
+.hero-section h1 {
+  font-size: 3.5rem;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.hero-section p {
+  font-size: 1.2rem;
+  color: var(--text-dim);
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background-color: var(--bg-card);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid #2c3a64;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(87, 194, 255, 0.1);
+}
+
+.feature-card i {
+  font-size: 3rem;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+.feature-card p {
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* -------------------- Timetable -------------------- */
+.timetable-wrapper {
+  background-color: var(--bg-card);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid #2c3a64;
+  overflow-x: auto;
+}
+
+.timetable {
+  width: 100%;
+  border-spacing: 12px;
+  border-collapse: separate;
+}
+.timetable th {
+  background: transparent;
+  color: var(--accent);
+  text-align: center;
+  border: none;
+  padding: 10px;
+}
+.period-label {
+  background-color: var(--bg-darker);
+  border: 1px solid #2c3a64;
+  border-radius: 10px;
+  font-weight: 700;
+  text-align: center;
+  min-width: 140px;
+  padding: 15px !important;
+}
+
+.timetable-cell {
+  background-color: var(--bg-darker);
+  border: 1px solid #2c3a64;
+  border-radius: 10px;
+  width: 180px;
+  height: 100px;
+  padding: 0 !important;
+  transition: border-color 0.2s;
+}
+
+.timetable-cell:focus-within {
+  border-color: var(--accent);
+}
+
+.timetable-cell textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 12px;
+  resize: none;
+  outline: none;
+  font-size: 13px;
+}
+
+/* -------------------- Tasks -------------------- */
+.tasks-page header {
+  margin-bottom: 35px;
+}
+
+.tasks-page header h1 {
+  font-size: 2rem;
+  color: var(--text-bright);
+}
+
+.tasks-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.task-form-wrapper {
+  margin-bottom: 40px;
+}
+
+.task-form {
+  display: flex;
+  gap: 15px;
+  align-items: stretch;
+}
+
+.task-form input {
+  flex: 1;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background-color: var(--bg-card);
+  border: 1px solid #2c3a64;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.add-course-btn,
+.task-form button {
+  padding: 14px 28px;
+  background-color: var(--accent);
+  color: var(--bg-darker);
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.task-list {
+  margin-top: 20px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #2c3a64;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.task-content i {
+  font-size: 1.5rem;
+  color: var(--accent);
+  min-width: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.task-content span {
+  color: var(--text-bright);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.task-item.completed {
+  opacity: 0.6;
+}
+
+.task-item.completed span {
+  text-decoration: line-through;
+}
+
+.no-tasks {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 50px 20px;
+  font-size: 1.1rem;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  border: 1px dashed #2c3a64;
+}
+
+/* -------------------- Timetable -------------------- */
+/* Desktop: Show table, hide cards */
+.timetable-desktop {
+  display: block;
+}
+
+.timetable-mobile {
+  display: none;
+}
+
+/* Original Table Styles */
+.timetable-wrapper {
+  background-color: var(--bg-card);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid #2c3a64;
+  overflow-x: auto;
+}
+
+.timetable {
+  width: 100%;
+  border-spacing: 12px;
+  border-collapse: separate;
+}
+
+.timetable th {
+  background: transparent;
+  color: var(--accent);
+  text-align: center;
+  border: none;
+  padding: 10px;
+  font-weight: 600;
+}
+
+.period-label {
+  background-color: var(--bg-darker);
+  border: 1px solid #2c3a64;
+  border-radius: 10px;
+  font-weight: 700;
+  text-align: center;
+  min-width: 140px;
+  padding: 15px !important;
+}
+
+.timetable-cell {
+  background-color: var(--bg-darker);
+  border: 1px solid #2c3a64;
+  border-radius: 10px;
+  width: 180px;
+  height: 100px;
+  padding: 0 !important;
+  transition: border-color 0.2s;
+}
+
+.timetable-cell:focus-within {
+  border-color: var(--accent);
+}
+
+.timetable-cell textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 12px;
+  resize: none;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+/* -------------------- Timetable Mobile (Card View) -------------------- */
+.timetable-grid-wrapper {
+  background-color: var(--bg-card);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid #2c3a64;
+}
+
+.timetable-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+}
+
+.timetable-day-card {
+  background-color: var(--bg-darker);
+  border: 2px solid #2c3a64;
+  border-radius: 12px;
+  padding: 25px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timetable-day-card:hover {
+  border-color: var(--accent);
+  background-color: rgba(87, 194, 255, 0.08);
+}
+
+.timetable-day-card.has-notes {
+  border-color: var(--accent);
+  background-color: rgba(87, 194, 255, 0.1);
+}
+
+.day-letter {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.day-name {
+  font-size: 0.95rem;
+  color: var(--text-bright);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.day-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.day-note-count {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+/* Day Schedule Modal */
+.timetable-modal {
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.day-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-item {
+  background-color: rgba(26, 36, 68, 0.5);
+  border: 1px solid #2c3a64;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.period-time {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.period-content {
+  cursor: pointer;
+  padding: 12px;
+  background-color: rgba(8, 15, 37, 0.6);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.period-content:hover {
+  border-color: var(--accent);
+  background-color: rgba(87, 194, 255, 0.05);
+}
+
+.period-content p {
+  color: var(--text-bright);
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.edit-period {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-period textarea {
+  padding: 10px;
+  border-radius: 6px;
+  background-color: rgba(8, 15, 37, 0.8);
+  border: 1px solid var(--accent);
+  color: var(--text-bright);
+  font-family: inherit;
+  font-size: 0.95rem;
+  min-height: 80px;
+  resize: vertical;
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.save-btn,
+.cancel-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.save-btn {
+  background-color: var(--accent);
+  color: var(--bg-darker);
+}
+
+.cancel-btn {
+  background-color: transparent;
+  color: var(--text-dim);
+  border: 1px solid #2c3a64;
+}
+
+/* -------------------- GPA Calculator Table Mobile Fix -------------------- */
+.gpa-page header {
+  margin-bottom: 30px;
+}
+
+.gpa-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.course-table-wrapper {
+  overflow-x: auto;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid #2c3a64;
+}
+
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.course-table th {
+  background-color: rgba(87, 194, 255, 0.1);
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #2c3a64;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.course-table td {
+  padding: 12px;
+  border-bottom: 1px solid #2c3a64;
+  background-color: rgba(26, 36, 68, 0.5);
+}
+
+.course-table tr:last-child td {
+  border-bottom: none;
+}
+
+.course-table input,
+.course-table select {
+  width: 100%;
+  padding: 8px 10px;
+  background-color: rgba(8, 15, 37, 0.8);
+  border: 1px solid #2c3a64;
+  border-radius: 6px;
+  color: var(--text-bright);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.course-table input:focus,
+.course-table select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(87, 194, 255, 0.2);
+}
+
+/* -------------------- Gauge Logic -------------------- */
+@property --percentage {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+div[role="progressbar"] {
+  --value: 0;
+  --percentage: var(--value);
+  width: 320px;
+  aspect-ratio: 2 / 1;
+  border-radius: 160px 160px 0 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: progress-ani 2s ease-out forwards;
+}
+
+@keyframes progress-ani {
+  0% {
+    --percentage: 0;
+  }
+  100% {
+    --percentage: var(--value);
+  }
+}
+
+div[role="progressbar"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    from 0.75turn at 50% 100%,
+    var(--accent) calc(var(--percentage) * 25% / 2),
+    #2c3a64 0
+  );
+  -webkit-mask: radial-gradient(at 50% 100%, transparent 65%, #000 0);
+  mask: radial-gradient(at 50% 100%, transparent 65%, #000 0);
+}
+
+div[role="progressbar"]::after {
+  content: attr(aria-valuenow);
+  font-size: 3.8rem;
+  font-weight: 800;
+  padding-bottom: 10px;
+}
